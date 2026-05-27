@@ -6,12 +6,12 @@ This file tells Claude how to maintain this specific wiki. The `llm-wiki` skill 
 
 This wiki tracks the design and rebuild of **Samuel** — an opinionated AI coding framework for professional software teams. It provides guardrails, language guides, and workflows that help AI coding assistants produce consistent, high-quality code.
 
-Two codebases coexist in `/Users/ar4mirez/Documents/Claude/Projects/Samuel/`:
+The wiki lives in the `samuelpkg` workspace alongside `samuel/` and the other ecosystem repos.
 
-- `samuel_v1/` — the original shipped version (Go CLI, mkdocs site, ~30+ language skills, `.claude/` hooks, RFD index). Reference material only — extract patterns worth keeping.
 - `samuel/` — **shipped at v2.0.0-rc.15** as of 2026-05-13. The rebuild lives here. Goals: simplify, make extensible — both achieved. Manual-test fixture lives at `samuel/examples/tetris/`; hermetic e2e suite at `samuel/e2e/hermetic/`.
+- **v1** — the original shipped version (Go CLI, mkdocs site, ~30+ language skills, `.claude/` hooks, RFD index) is no longer kept in this workspace. It survives only as reference material studied in this wiki's `sources/2026-05-12-v1-*` pages; the `samuel_v1/...` paths in those citations point at where v1 lived when it was ingested, not at a folder present here.
 
-The wiki sits between these two. It is the place where v1 patterns get studied, v2 design decisions get recorded, and the gap between them gets bridged. **Post-launch**, it also ingests lessons from the v2 release-candidate cycle — see [[synthesis/v2-rc-cycle-lessons]] for the rc.2 → rc.15 review.
+The wiki records how v1 patterns were studied, captures the v2 design decisions, and bridges the gap between them. **Post-launch**, it also ingests lessons from the v2 release-candidate cycle — see [[synthesis/v2-rc-cycle-lessons]] for the rc.2 → rc.15 review.
 
 ## Page templates
 
@@ -24,7 +24,7 @@ The wiki sits between these two. It is the place where v1 patterns get studied, 
 ## Conventions specific to this wiki
 
 - **v1 references**: when citing v1 code, link the source page and include the repo-relative path: `[[sources/2026-05-12-v1-project-meta]] (samuel_v1/README.md)`.
-- **No raw/ copies for v1 code**: `samuel_v1/` is committed in the project (has its own `.git`). The source is permanently recoverable. Cite by `samuel_v1/...` path instead of copying to `raw/`. Reserve `raw/` for fetched URLs and external uploads.
+- **No raw/ copies for v1 code**: existing v1 citations keep their historical `samuel_v1/...` paths (the source was recoverable when it was ingested). v1 is no longer in this workspace, so treat those paths as provenance, not as live files. Reserve `raw/` for fetched URLs and external uploads.
 - **v2 decisions**: tag `#v2-decision` on any page that captures a binding choice for the rebuild. Include rationale and what v1 pattern it replaces or rescues.
 - **Rescue tag**: tag `#rescue` on entity/concept pages that represent v1 functionality the user explicitly wants to carry forward.
 - **Drop tag**: tag `#drop` for v1 functionality intentionally being removed.
